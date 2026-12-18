@@ -228,8 +228,15 @@ func GenerateCertificateWithContext(ctx context.Context, req *CertificateRequest
 		return "", err
 	}
 
+	if err = validateRequestPolicy(req); err != nil {
+		log.Error().
+			Err(err).
+			Msg("Certificate request rejected by policy")
+		return "", err
+	}
+
 	// Authenticate before the CA is loaded or contacted.
-	if req.CertType != utils.HostCertType && viper.IsSet("kmsauth.key_id") && viper.IsSet("kmsauth.service_id") && viper.IsSet("kmsauth.region") {
+	if kmsAuthRequired() || (req.CertType != utils.HostCertType && viper.IsSet("kmsauth.key_id") && viper.IsSet("kmsauth.service_id") && viper.IsSet("kmsauth.region")) {
 		if len(req.KMSAuthToken) == 0 {
 			return "", fmt.Errorf("Need to provide KMSAuth token to get certificate")
 		}
