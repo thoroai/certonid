@@ -36,6 +36,7 @@ func InitConfig() {
 	viper.SetDefault("ca.storage", "file")
 	viper.SetDefault("ca.path", "ca.pem")
 	viper.SetDefault("ca.passphrase.encryption", "symmetric")
+	viper.SetDefault("certificates.allowed_types", []string{})
 	// user cert
 	viper.SetDefault("certificates.user.max_valid_until", "24h")
 	viper.SetDefault("certificates.user.additional_principals", []string{})
@@ -49,4 +50,5 @@ func InitConfig() {
 	// random seed
 	viper.SetDefault("certificates.random_seed.source", "urandom")
 	viper.SetDefault("kmsauth.max_valid_until", "24h")
+	viper.SetDefault("kmsauth.required", false)
 }

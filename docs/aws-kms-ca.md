@@ -62,6 +62,10 @@ work as they do with a file CA. KMS does not authenticate callers or enforce
 certificate policy, so keep the KMSAuth key and its permissions separate from
 the CA signing key.
 
+To make the function enforce this itself, set `kmsauth.required: true` (every
+request needs a valid KMSAuth token, and only user certificates are issued) and
+`certificates.allowed_types` (for example `[user]`). Both are off by default.
+
 Package the Linux executable as `bootstrap` with `certonid.yml` at the ZIP root
 for the `provided.al2023` Lambda runtime. No CA file or passphrase is needed.
 

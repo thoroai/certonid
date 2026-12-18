@@ -25,8 +25,14 @@ kmsauth:
   service_id: ''
   region: us-east-1
   max_valid_until: 24h
+  # Optional. When true, every request needs a valid KMSAuth token, the three
+  # settings above must be nonempty, and only user certificates are issued.
+  # required: true
 
 certificates:
+  # Optional. Limit the certificate types this function issues: [user], [host]
+  # or both. Unset or empty leaves the types unrestricted.
+  # allowed_types: [user]
   user:
     max_valid_until: 168h
     additional_principals:
